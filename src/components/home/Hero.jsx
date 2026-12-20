@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ShieldCheck, Phone } from "lucide-react";
 
-const slides = ["/images/hero-main.webp", "/images/frankfurt-security-watch.webp"];
+const slides = ["/images/sunset-security-guard-frankfurt.webp", "/images/frankfurt-security-watch.webp"];
 
 const content = {
   de: {
