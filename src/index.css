@@ -56,6 +56,15 @@ img {
   min-height: 100vh;
 }
 
+@media (min-width: 1024px) {
+  .home-featured {
+    display: grid;
+    grid-template-rows: minmax(0, 1.65fr) minmax(0, 1fr);
+    height: calc(100svh - 72px);
+    margin-top: 72px;
+  }
+}
+
 section[id],
 footer[id] {
   scroll-margin-top: 82px;

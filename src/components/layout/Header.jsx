@@ -27,19 +27,22 @@ function Brand({ onClick }) {
       href="#home"
       onClick={onClick}
       aria-label="MV SECURITY – Maximum Vigilance"
-      className="flex shrink-0 items-center gap-2.5"
+      className="flex shrink-0 items-center gap-2 sm:gap-2.5"
     >
       <img
         src="/images/logo.webp"
         alt=""
-        className="h-12 w-12 object-contain sm:h-[52px] sm:w-[52px]"
+        className="h-11 w-11 object-contain sm:h-[50px] sm:w-[50px]"
       />
-      <span className="flex flex-col leading-none">
-        <span className="text-[18px] font-semibold tracking-wide text-white sm:text-xl">
+      <span className="flex flex-col leading-none [font-family:Georgia,'Times_New_Roman',serif]">
+        <span className="text-[17px] font-semibold tracking-[0.07em] text-[#e9c66e] sm:text-[19px]">
           MV SECURITY
         </span>
-        <span className="mt-1.5 text-[10px] tracking-[0.2em] text-white/70 sm:text-xs">
+        <span className="mt-0.5 text-[9px] tracking-[0.15em] text-[#e9c66e] sm:text-[10px]">
           MAXIMUM VIGILANCE
+        </span>
+        <span className="mt-1 text-[7px] tracking-normal text-white/90 sm:text-[8px]">
+          Sicherheitsdienste UG (haftungsbeschränkt)
         </span>
       </span>
     </a>
@@ -54,15 +57,15 @@ function Header({ language, setLanguage }) {
 
   return (
     <header className="absolute inset-x-0 top-0 z-50 border-b border-white/10 bg-[#080a0b]/80 backdrop-blur-md">
-      <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:h-[82px] lg:px-12">
+      <div className="mx-auto flex h-[64px] max-w-[1600px] items-center justify-between px-5 sm:px-8 lg:grid lg:h-[72px] lg:grid-cols-[1fr_auto_1fr] lg:px-12">
         <Brand onClick={closeMenu} />
 
-        <nav aria-label={language === "de" ? "Hauptnavigation" : "Main navigation"} className="hidden items-center gap-5 lg:flex xl:gap-7">
+        <nav aria-label={language === "de" ? "Hauptnavigation" : "Main navigation"} className="hidden items-center justify-center gap-5 lg:flex xl:gap-7">
           {links.map((item, index) => (
             <a
               key={item.href}
               href={item.href}
-              className={`group flex h-[82px] items-center gap-1 border-b transition-colors ${
+              className={`group flex h-[72px] items-center gap-1 border-b transition-colors ${
                 index === 0
                   ? "border-gold text-gold"
                   : "border-transparent text-white/90 hover:border-gold hover:text-gold"
@@ -74,7 +77,7 @@ function Header({ language, setLanguage }) {
           ))}
         </nav>
 
-        <div className="hidden lg:block">
+        <div className="hidden justify-self-end lg:block">
           <LanguageSwitcher language={language} setLanguage={setLanguage} />
         </div>
 

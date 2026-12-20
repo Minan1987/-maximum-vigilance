@@ -19,10 +19,10 @@ function ConsultationCTA({ language }) {
       <div className="relative mx-auto flex max-w-[1440px] flex-col overflow-hidden rounded-2xl border border-gold/80 bg-[#121312] shadow-[0_0_34px_rgba(214,174,85,0.12)] md:min-h-[120px] md:flex-row md:items-center">
         <div className="absolute inset-0">
           <img
-            src="/images/hero-frankfurt.jpg"
+            src="/images/hero-frankfurt.webp"
             alt=""
             loading="lazy"
-            className="h-full w-full object-cover object-[70%_58%]"
+            className="h-full w-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/25 via-[#101111]/90 to-[#101111]" />
         </div>
@@ -31,7 +31,7 @@ function ConsultationCTA({ language }) {
         </p>
         <a
           href="#contact"
-          className="relative z-10 m-5 mt-0 inline-flex min-h-12 items-center justify-center gap-3 self-start rounded-lg bg-gradient-to-r from-[#d8aa4a] to-[#f0ca75] px-5 text-base font-semibold text-[#15110a] shadow-[0_8px_24px_rgba(214,174,85,0.2)] transition hover:-translate-y-0.5 hover:brightness-110 md:mx-8 md:my-0 md:shrink-0"
+          className="relative z-10 m-5 mt-0 inline-flex min-h-12 items-center justify-center gap-3 self-center rounded-lg bg-gradient-to-r from-[#d8aa4a] to-[#f0ca75] px-5 text-base font-semibold text-[#15110a] shadow-[0_8px_24px_rgba(214,174,85,0.2)] transition hover:-translate-y-0.5 hover:brightness-110 md:mx-8 md:my-0 md:shrink-0"
         >
           {copy.cta}
           <ArrowRight size={18} aria-hidden="true" />

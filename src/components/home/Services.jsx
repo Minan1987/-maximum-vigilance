@@ -4,6 +4,10 @@ import {
   UsersRound,
   UserRound,
   BriefcaseBusiness,
+  Handshake,
+  Clock3,
+  Gem,
+  MapPin,
 } from "lucide-react";
 import ServiceCard from "./ServiceCard";
 
@@ -68,13 +72,9 @@ function Services({ language }) {
   const text = {
     de: {
       eyebrow: "UNSERE LEISTUNGEN",
-      title: "Umfassende Sicherheitslösungen",
-      subtitle: "Für Menschen, Objekte und Veranstaltungen",
     },
     en: {
       eyebrow: "OUR SERVICES",
-      title: "Comprehensive security solutions",
-      subtitle: "For people, properties and events",
     },
   };
   const copy = text[language] ?? text.de;
@@ -83,19 +83,15 @@ function Services({ language }) {
     <section
       id="services"
       aria-labelledby="services-title"
-      className="relative border-b border-white/[0.06] bg-[radial-gradient(ellipse_at_50%_0%,rgba(214,174,85,0.07),transparent_58%),linear-gradient(180deg,#0b0c0d_0%,#080909_100%)] px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-[76px]"
+      className="relative flex flex-col border-b border-white/[0.06] bg-[#080909] px-5 pb-0 pt-3 sm:px-8 sm:pt-4 lg:h-full lg:min-h-0 lg:px-12 lg:pt-2"
     >
-      <div className="mx-auto max-w-[1440px]">
-        <div className="mb-8 text-center sm:mb-10">
-          <p className="mb-2 text-base font-semibold tracking-[0.22em] text-gold">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-center">
+        <div className="mb-3 text-center sm:mb-4">
+          <p className="text-base font-semibold tracking-[0.12em] text-gold sm:text-lg">
             {copy.eyebrow}
           </p>
-          <h2 id="services-title" className="text-2xl font-semibold leading-tight text-white sm:text-3xl lg:text-[34px]">
-            {copy.title}
-            <span className="block mt-1 font-normal text-white/85">{copy.subtitle}</span>
-          </h2>
+          <h2 id="services-title" className="sr-only">{copy.eyebrow}</h2>
         </div>
-
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5 lg:gap-4 xl:gap-[18px]">
           {services[language].map((service) => (
           <ServiceCard
@@ -105,6 +101,20 @@ function Services({ language }) {
             Icon={service.icon}
             href="#contact"
           />
+          ))}
+        </div>
+        <div className="mt-3 grid grid-cols-2 gap-y-3 border-t border-gold/40 bg-black px-2 py-3 sm:grid-cols-3 lg:mt-3 lg:grid-cols-5 lg:px-4 lg:py-2">
+          {[
+            [Handshake, language === "de" ? "Professionell" : "Professional"],
+            [ShieldCheck, language === "de" ? "Zuverlässig" : "Reliable"],
+            [Gem, language === "de" ? "Diskret" : "Discreet"],
+            [Clock3, language === "de" ? "24/7 Einsatzbereit" : "Available 24/7"],
+            [MapPin, language === "de" ? "Frankfurt a. M. & Rhein-Main" : "Frankfurt & Rhine-Main"],
+          ].map(([Icon, label]) => (
+            <div key={label} className="flex min-h-10 items-center justify-center gap-2 text-base text-white">
+              <Icon size={23} strokeWidth={1.8} className="shrink-0 text-gold" aria-hidden="true" />
+              <span className="leading-tight">{label}</span>
+            </div>
           ))}
         </div>
       </div>

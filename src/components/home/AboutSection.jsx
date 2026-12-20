@@ -29,7 +29,7 @@ function AboutSection({ language }) {
     <section
       id="about"
       aria-labelledby="about-title"
-      className="border-b border-white/[0.06] bg-[#0b0c0d]"
+      className="border-b border-white/[0.06] bg-[#0b0c0d] lg:mt-12"
     >
       <div className="mx-auto grid max-w-[1500px] lg:min-h-[360px] lg:grid-cols-[1.05fr_1.15fr_0.62fr]">
         <div className="relative min-h-[290px] overflow-hidden sm:min-h-[360px] lg:min-h-full">

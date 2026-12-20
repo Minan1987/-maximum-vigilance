@@ -12,8 +12,10 @@ function Home({ language, setLanguage }) {
       <Header language={language} setLanguage={setLanguage} />
 
       <main>
-        <Hero language={language} />
-        <Services language={language} />
+        <div className="home-featured">
+          <Hero language={language} />
+          <Services language={language} />
+        </div>
         <AboutSection language={language} />
         <Advantages language={language} />
         <ConsultationCTA language={language} />
