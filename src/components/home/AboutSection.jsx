@@ -54,7 +54,7 @@ function AboutSection({ language }) {
             {copy.description}
           </p>
           <a
-            href="#why-us"
+            href="/about"
             className="mt-5 inline-flex min-h-12 w-fit items-center gap-3 rounded-lg bg-gradient-to-r from-[#d8aa4a] to-[#f0ca75] px-5 text-base font-semibold text-[#15110a] transition hover:-translate-y-0.5 hover:brightness-110"
           >
             {copy.cta}

@@ -1,47 +1,48 @@
 import { useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import LanguageSwitcher from "./LanguageSwitcher";
 
 const navigation = {
   de: [
-    { label: "Startseite", href: "#home" },
-    { label: "Über uns", href: "#about" },
-    { label: "Leistungen", href: "#services", dropdown: true },
-    { label: "Referenzen", href: "#references" },
-    { label: "Karriere", href: "#careers" },
-    { label: "Kontakt", href: "#contact" },
+    { label: "Startseite", href: "/" },
+    { label: "Über uns", href: "/about" },
+    { label: "Leistungen", href: "/#services", dropdown: true },
+    { label: "Referenzen", href: "/#references" },
+    { label: "Karriere", href: "/#careers" },
+    { label: "Kontakt", href: "/#contact" },
   ],
   en: [
-    { label: "Home", href: "#home" },
-    { label: "About us", href: "#about" },
-    { label: "Services", href: "#services", dropdown: true },
-    { label: "References", href: "#references" },
-    { label: "Careers", href: "#careers" },
-    { label: "Contact", href: "#contact" },
+    { label: "Home", href: "/" },
+    { label: "About us", href: "/about" },
+    { label: "Services", href: "/#services", dropdown: true },
+    { label: "References", href: "/#references" },
+    { label: "Careers", href: "/#careers" },
+    { label: "Contact", href: "/#contact" },
   ],
 };
 
 const serviceSubmenu = {
   de: [
-    ["Sicherheitsdienst & Bewachung", "service-security"],
-    ["Objektschutz", "service-property-protection"],
-    ["Veranstaltungssicherheit", "service-event-security"],
-    ["Empfangs- & Sicherheitsdienste", "service-reception"],
-    ["VIP- & Personenschutz", "service-vip-protection"],
+    ["Sicherheitsdienst & Bewachung", "/#service-security"],
+    ["Objektschutz", "/#service-property-protection"],
+    ["Veranstaltungssicherheit", "/#service-event-security"],
+    ["Empfangs- & Sicherheitsdienste", "/#service-reception"],
+    ["VIP- & Personenschutz", "/#service-vip-protection"],
   ],
   en: [
-    ["Security Services & Guarding", "service-security"],
-    ["Property Protection", "service-property-protection"],
-    ["Event Security", "service-event-security"],
-    ["Reception & Security Services", "service-reception"],
-    ["VIP & Personal Protection", "service-vip-protection"],
+    ["Security Services & Guarding", "/#service-security"],
+    ["Property Protection", "/#service-property-protection"],
+    ["Event Security", "/#service-event-security"],
+    ["Reception & Security Services", "/#service-reception"],
+    ["VIP & Personal Protection", "/#service-vip-protection"],
   ],
 };
 
 function Brand({ onClick }) {
   return (
-    <a
-      href="#home"
+    <Link
+      to="/"
       onClick={onClick}
       aria-label="MV SECURITY – Maximum Vigilance"
       className="flex shrink-0 items-center gap-2 sm:gap-2.5"
@@ -62,7 +63,7 @@ function Brand({ onClick }) {
           Sicherheitsdienste UG (haftungsbeschränkt)
         </span>
       </span>
-    </a>
+    </Link>
   );
 }
 
@@ -71,6 +72,7 @@ function Header({ language, setLanguage }) {
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const links = navigation[language] ?? navigation.de;
   const serviceLinks = serviceSubmenu[language] ?? serviceSubmenu.de;
+  const { pathname } = useLocation();
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -83,14 +85,18 @@ function Header({ language, setLanguage }) {
         <Brand onClick={closeMenu} />
 
         <nav aria-label={language === "de" ? "Hauptnavigation" : "Main navigation"} className="hidden items-center justify-center gap-5 lg:flex xl:gap-7">
-          {links.map((item, index) => {
+          {links.map((item) => {
+            const isActive = item.href === pathname;
             const linkClass = `flex h-[72px] items-center gap-1 border-b text-base transition-colors ${
-              index === 0
+              isActive
                 ? "border-gold text-gold"
                 : "border-transparent text-white/90 hover:border-gold hover:text-gold"
             }`;
 
             if (!item.dropdown) {
+              if (item.href === "/" || item.href === "/about") {
+                return <Link key={item.href} to={item.href} className={linkClass}>{item.label}</Link>;
+              }
               return <a key={item.href} href={item.href} className={linkClass}>{item.label}</a>;
             }
 
@@ -100,8 +106,8 @@ function Header({ language, setLanguage }) {
                   {item.label}<ChevronDown size={15} aria-hidden="true" className="transition-transform group-hover:rotate-180 group-focus-within:rotate-180" />
                 </a>
                 <div className="invisible pointer-events-none absolute left-1/2 top-full z-[60] w-[290px] -translate-x-1/2 translate-y-2 rounded-lg border border-gold/45 bg-[#090b0c]/[0.98] p-2 opacity-0 shadow-[0_16px_36px_rgba(0,0,0,0.55)] transition duration-200 group-hover:visible group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:visible group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:opacity-100">
-                  {serviceLinks.map(([label, id]) => (
-                    <a key={id} href={`#${id}`} className="flex min-h-11 items-center rounded-md px-3 text-base text-white/90 transition-colors hover:bg-white/[0.06] hover:text-gold focus-visible:bg-white/[0.06] focus-visible:text-gold focus-visible:outline-none">
+                  {serviceLinks.map(([label, href]) => (
+                    <a key={href} href={href} className="flex min-h-11 items-center rounded-md px-3 text-base text-white/90 transition-colors hover:bg-white/[0.06] hover:text-gold focus-visible:bg-white/[0.06] focus-visible:text-gold focus-visible:outline-none">
                       {label}
                     </a>
                   ))}
@@ -136,10 +142,15 @@ function Header({ language, setLanguage }) {
           aria-label={language === "de" ? "Hauptnavigation" : "Main navigation"}
           className="border-t border-white/10 bg-[#090b0c]/95 px-5 py-3 backdrop-blur-lg lg:hidden"
         >
-          {links.map((item, index) => {
+          {links.map((item) => {
+            const isActive = item.href === pathname;
             if (!item.dropdown) {
+              const className = `flex min-h-12 items-center justify-between border-b border-white/10 text-base transition-colors last:border-b-0 hover:text-gold ${isActive ? "text-gold" : "text-white"}`;
+              if (item.href === "/" || item.href === "/about") {
+                return <Link key={item.href} to={item.href} onClick={closeMenu} className={className}>{item.label}</Link>;
+              }
               return (
-                <a key={item.href} href={item.href} onClick={closeMenu} className={`flex min-h-12 items-center justify-between border-b border-white/10 text-base transition-colors last:border-b-0 hover:text-gold ${index === 0 ? "text-gold" : "text-white"}`}>
+                <a key={item.href} href={item.href} onClick={closeMenu} className={className}>
                   {item.label}
                 </a>
               );
@@ -155,8 +166,8 @@ function Header({ language, setLanguage }) {
                 </div>
                 {mobileServicesOpen && (
                   <div className="pb-2 pl-3">
-                    {serviceLinks.map(([label, id]) => (
-                      <a key={id} href={`#${id}`} onClick={closeMenu} className="flex min-h-11 items-center border-t border-white/[0.06] pl-3 text-base text-white/75 transition-colors hover:text-gold">
+                    {serviceLinks.map(([label, href]) => (
+                      <a key={href} href={href} onClick={closeMenu} className="flex min-h-11 items-center border-t border-white/[0.06] pl-3 text-base text-white/75 transition-colors hover:text-gold">
                         {label}
                       </a>
                     ))}

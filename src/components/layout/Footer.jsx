@@ -20,20 +20,20 @@ const footerCopy = {
 
 const navLinks = {
   de: [
-    ["Startseite", "#home"],
-    ["Über uns", "#about"],
-    ["Leistungen", "#services"],
-    ["Referenzen", "#references"],
-    ["Karriere", "#careers"],
-    ["Kontakt", "#contact"],
+    ["Startseite", "/"],
+    ["Über uns", "/about"],
+    ["Leistungen", "/#services"],
+    ["Referenzen", "/#references"],
+    ["Karriere", "/#careers"],
+    ["Kontakt", "/#contact"],
   ],
   en: [
-    ["Home", "#home"],
-    ["About us", "#about"],
-    ["Services", "#services"],
-    ["References", "#references"],
-    ["Careers", "#careers"],
-    ["Contact", "#contact"],
+    ["Home", "/"],
+    ["About us", "/about"],
+    ["Services", "/#services"],
+    ["References", "/#references"],
+    ["Careers", "/#careers"],
+    ["Contact", "/#contact"],
   ],
 };
 
@@ -63,7 +63,7 @@ function Footer({ language }) {
     <footer id="contact" className="border-t border-white/10 bg-[radial-gradient(ellipse_at_55%_0%,rgba(214,174,85,0.06),transparent_55%),#080909] px-5 pb-6 pt-10 sm:px-8 sm:pt-12 lg:px-12">
       <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-9 pb-9 sm:grid-cols-2 lg:grid-cols-[1.15fr_0.7fr_1.05fr_1.3fr] lg:gap-8">
         <div>
-          <a href="#home" aria-label="MV SECURITY – Maximum Vigilance" className="inline-flex items-center gap-3">
+          <a href="/" aria-label="MV SECURITY – Maximum Vigilance" className="inline-flex items-center gap-3">
             <img src="/images/logo.webp" alt="" className="h-14 w-14 object-contain" />
             <span className="flex flex-col leading-none [font-family:Georgia,'Times_New_Roman',serif]">
               <span className="text-xl font-semibold tracking-[0.07em] text-[#e9c66e]">MV SECURITY</span>
@@ -89,7 +89,7 @@ function Footer({ language }) {
           <ul className="space-y-2">
             {serviceLinks[language].map((label) => (
               <li key={label}>
-                <a href="#services" className="text-base leading-relaxed text-white/70 transition-colors hover:text-gold-light">{label}</a>
+                <a href="/#services" className="text-base leading-relaxed text-white/70 transition-colors hover:text-gold-light">{label}</a>
               </li>
             ))}
           </ul>

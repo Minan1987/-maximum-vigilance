@@ -1,13 +1,21 @@
 import { useState } from "react";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import About from "./pages/About";
 import Home from "./pages/Home";
 
 function App() {
   const [language, setLanguage] = useState("de");
 
   return (
-    <div className="min-h-screen bg-dark text-white">
-      <Home language={language} setLanguage={setLanguage} />
-    </div>
+    <BrowserRouter>
+      <div className="min-h-screen bg-dark text-white">
+        <Routes>
+          <Route path="/" element={<Home language={language} setLanguage={setLanguage} />} />
+          <Route path="/about" element={<About language={language} setLanguage={setLanguage} />} />
+          <Route path="*" element={<Home language={language} setLanguage={setLanguage} />} />
+        </Routes>
+      </div>
+    </BrowserRouter>
   );
 }
 
