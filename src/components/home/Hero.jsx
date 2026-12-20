@@ -1,4 +1,7 @@
-import { ArrowRight, ShieldCheck, Phone } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowLeft, ArrowRight, ShieldCheck, Phone } from "lucide-react";
+
+const slides = ["/images/hero-main.webp", "/images/frankfurt-security-watch.webp"];
 
 const content = {
   de: {
@@ -6,17 +9,41 @@ const content = {
     subtitle: "Sicherheit beginnt mit Vertrauen.",
     services: "Beratung anfordern",
     contact: "Jetzt kontaktieren",
+    previous: "Vorheriges Hero-Bild",
+    next: "Nächstes Hero-Bild",
+    slide: "Hero-Bild",
   },
   en: {
     title: "YOUR SECURITY PARTNER IN FRANKFURT AM MAIN AND THE RHINE-MAIN REGION",
     subtitle: "Security begins with trust.",
     services: "Request a consultation",
     contact: "Contact us now",
+    previous: "Previous hero image",
+    next: "Next hero image",
+    slide: "Hero image",
   },
 };
 
 function Hero({ language }) {
   const text = content[language] ?? content.de;
+  const [activeSlide, setActiveSlide] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+
+    const timer = window.setInterval(() => {
+      setActiveSlide((current) => (current + 1) % slides.length);
+    }, 7000);
+
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const showPreviousSlide = () => {
+    setActiveSlide((current) => (current + slides.length - 1) % slides.length);
+  };
+  const showNextSlide = () => {
+    setActiveSlide((current) => (current + 1) % slides.length);
+  };
 
   return (
     <section
@@ -24,12 +51,16 @@ function Hero({ language }) {
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-[490px] items-center justify-center overflow-hidden bg-[#080a0b] pt-[72px] sm:min-h-[510px] lg:h-full lg:min-h-0 lg:pt-0"
     >
-      <img
-        src="/images/hero-main.webp"
-        alt=""
-        fetchPriority="high"
-        className="absolute inset-0 -z-20 h-full w-full object-cover object-center"
-      />
+      {slides.map((slide, index) => (
+        <img
+          key={slide}
+          src={slide}
+          alt=""
+          aria-hidden="true"
+          fetchPriority={index === 0 ? "high" : "low"}
+          className={`absolute inset-0 -z-20 h-full w-full object-cover object-center transition-opacity duration-700 ${activeSlide === index ? "opacity-100" : "opacity-0"}`}
+        />
+      ))}
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,7,9,0.48),rgba(5,7,9,0.28)_48%,rgba(5,7,9,0.38)),linear-gradient(0deg,rgba(5,7,9,0.55),transparent_60%,rgba(5,7,9,0.28))]" />
 
       <div className="mx-auto w-full max-w-[800px] px-5 pb-8 pt-8 text-center sm:px-10 lg:px-12">
@@ -61,6 +92,19 @@ function Hero({ language }) {
           </div>
 
         </div>
+      </div>
+      <div className="absolute bottom-3 right-4 z-10 flex items-center gap-2 sm:bottom-4 sm:right-6">
+        <button type="button" onClick={showPreviousSlide} aria-label={text.previous} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/45 bg-black/45 text-white transition-colors hover:border-gold hover:text-gold-light">
+          <ArrowLeft size={18} aria-hidden="true" />
+        </button>
+        <div role="group" className="flex items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-2" aria-label={`${text.slide} ${activeSlide + 1} of ${slides.length}`}>
+          {slides.map((slide, index) => (
+            <button key={slide} type="button" onClick={() => setActiveSlide(index)} aria-label={`${text.slide} ${index + 1}`} aria-current={activeSlide === index ? "step" : undefined} className={`h-2.5 rounded-full transition-all ${activeSlide === index ? "w-6 bg-gold-light" : "w-2.5 bg-white/70 hover:bg-white"}`} />
+          ))}
+        </div>
+        <button type="button" onClick={showNextSlide} aria-label={text.next} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/45 bg-black/45 text-white transition-colors hover:border-gold hover:text-gold-light">
+          <ArrowRight size={18} aria-hidden="true" />
+        </button>
       </div>
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
     </section>
