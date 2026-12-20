@@ -34,10 +34,10 @@ function AboutSection({ language }) {
       <div className="mx-auto grid max-w-[1500px] lg:min-h-[360px] lg:grid-cols-[1.05fr_1.15fr_0.62fr]">
         <div className="relative min-h-[290px] overflow-hidden sm:min-h-[360px] lg:min-h-full">
           <img
-            src="/images/security-service.jpg"
+            src="/images/about-mv.webp"
             alt={language === "de" ? "Sicherheitskräfte im Einsatz" : "Security personnel on duty"}
             loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className="absolute inset-0 h-full w-full object-cover object-[50%_center]"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-black/10 to-[#0b0c0d] lg:bg-gradient-to-r lg:from-transparent lg:via-black/10 lg:to-[#0b0c0d]" />
           <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent lg:hidden" />

@@ -15,54 +15,54 @@ const services = {
   de: [
     {
       title: "Sicherheitsdienst & Bewachung",
-      image: "/images/security-service.jpg",
+      image: "/images/security-service.webp",
       icon: ShieldCheck,
     },
     {
       title: "Objektschutz",
-      image: "/images/object-protection.jpg",
+      image: "/images/object-protection.webp",
       icon: Building2,
     },
     {
       title: "Veranstaltungssicherheit",
-      image: "/images/event-security.jpg",
+      image: "/images/event-security.webp",
       icon: UsersRound,
     },
     {
       title: "Empfangs- & Sicherheitsdienste",
-      image: "/images/reception-security.jpg",
+      image: "/images/reception-security.webp",
       icon: BriefcaseBusiness,
     },
     {
       title: "VIP- & Personenschutz",
-      image: "/images/vip-protection.jpg",
+      image: "/images/vip-protection.webp",
       icon: UserRound,
     },
   ],
   en: [
     {
       title: "Security Services & Guarding",
-      image: "/images/security-service.jpg",
+      image: "/images/security-service.webp",
       icon: ShieldCheck,
     },
     {
       title: "Property Protection",
-      image: "/images/object-protection.jpg",
+      image: "/images/object-protection.webp",
       icon: Building2,
     },
     {
       title: "Event Security",
-      image: "/images/event-security.jpg",
+      image: "/images/event-security.webp",
       icon: UsersRound,
     },
     {
       title: "Reception & Security Services",
-      image: "/images/reception-security.jpg",
+      image: "/images/reception-security.webp",
       icon: BriefcaseBusiness,
     },
     {
       title: "VIP & Personal Protection",
-      image: "/images/vip-protection.jpg",
+      image: "/images/vip-protection.webp",
       icon: UserRound,
     },
   ],

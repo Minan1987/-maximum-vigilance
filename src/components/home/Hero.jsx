@@ -25,7 +25,7 @@ function Hero({ language }) {
       className="relative isolate flex min-h-[490px] items-center justify-center overflow-hidden bg-[#080a0b] pt-[72px] sm:min-h-[510px] lg:h-full lg:min-h-0 lg:pt-0"
     >
       <img
-        src="/images/hero-main.jpg"
+        src="/images/hero-main.webp"
         alt=""
         fetchPriority="high"
         className="absolute inset-0 -z-20 h-full w-full object-cover object-center"

@@ -65,9 +65,10 @@ function Footer({ language }) {
         <div>
           <a href="#home" aria-label="MV SECURITY – Maximum Vigilance" className="inline-flex items-center gap-3">
             <img src="/images/logo.webp" alt="" className="h-14 w-14 object-contain" />
-            <span className="flex flex-col leading-none">
-              <span className="text-xl font-semibold tracking-wide text-white">MV SECURITY</span>
-              <span className="mt-1.5 text-base tracking-[0.17em] text-white/65">MAXIMUM VIGILANCE</span>
+            <span className="flex flex-col leading-none [font-family:Georgia,'Times_New_Roman',serif]">
+              <span className="text-xl font-semibold tracking-[0.07em] text-[#e9c66e]">MV SECURITY</span>
+              <span className="mt-1 text-[11px] tracking-[0.15em] text-[#e9c66e]">MAXIMUM VIGILANCE</span>
+              <span className="mt-1.5 text-[8px] tracking-normal text-white/90">Sicherheitsdienste UG (haftungsbeschränkt)</span>
             </span>
           </a>
         </div>
