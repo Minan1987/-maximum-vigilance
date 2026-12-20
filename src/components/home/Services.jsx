@@ -14,26 +14,31 @@ import ServiceCard from "./ServiceCard";
 const services = {
   de: [
     {
+      id: "service-security",
       title: "Sicherheitsdienst & Bewachung",
       image: "/images/security-service.webp",
       icon: ShieldCheck,
     },
     {
+      id: "service-property-protection",
       title: "Objektschutz",
       image: "/images/object-protection.webp",
       icon: Building2,
     },
     {
+      id: "service-event-security",
       title: "Veranstaltungssicherheit",
       image: "/images/event-security.webp",
       icon: UsersRound,
     },
     {
+      id: "service-reception",
       title: "Empfangs- & Sicherheitsdienste",
       image: "/images/reception-security.webp",
       icon: BriefcaseBusiness,
     },
     {
+      id: "service-vip-protection",
       title: "VIP- & Personenschutz",
       image: "/images/vip-protection.webp",
       icon: UserRound,
@@ -41,26 +46,31 @@ const services = {
   ],
   en: [
     {
+      id: "service-security",
       title: "Security Services & Guarding",
       image: "/images/security-service.webp",
       icon: ShieldCheck,
     },
     {
+      id: "service-property-protection",
       title: "Property Protection",
       image: "/images/object-protection.webp",
       icon: Building2,
     },
     {
+      id: "service-event-security",
       title: "Event Security",
       image: "/images/event-security.webp",
       icon: UsersRound,
     },
     {
+      id: "service-reception",
       title: "Reception & Security Services",
       image: "/images/reception-security.webp",
       icon: BriefcaseBusiness,
     },
     {
+      id: "service-vip-protection",
       title: "VIP & Personal Protection",
       image: "/images/vip-protection.webp",
       icon: UserRound,
@@ -96,6 +106,7 @@ function Services({ language }) {
           {services[language].map((service) => (
           <ServiceCard
             key={service.title}
+            id={service.id}
             image={service.image}
             title={service.title}
             Icon={service.icon}

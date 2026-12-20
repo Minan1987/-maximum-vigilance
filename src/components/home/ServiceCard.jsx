@@ -1,9 +1,10 @@
 import { ArrowRight } from "lucide-react";
 
-function ServiceCard({ image, title, Icon, href }) {
+function ServiceCard({ id, image, title, Icon, href }) {
   return (
     <a
       href={href}
+      id={id}
       className="group relative block h-[170px] overflow-hidden rounded-lg border border-gold/60 bg-card shadow-[0_8px_24px_rgba(0,0,0,0.28)] transition duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-[0_12px_36px_rgba(214,174,85,0.2)] sm:h-[185px] lg:h-[150px] xl:h-[165px]"
     >
       <img
