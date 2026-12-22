@@ -12,6 +12,7 @@ import {
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import Button from "../components/common/Button";
+import ServicesCTA from "../components/services/ServicesCTA";
 
 const services = [
   {
@@ -110,9 +111,6 @@ const pageCopy = {
       ["Zuverlässige Präsenz", "Aufmerksame Begleitung während des vereinbarten Einsatzes."],
       ["Diskretion & Vertrauen", "Ein respektvoller und verantwortungsbewusster Umgang."],
     ],
-    ctaTitle: "Sie suchen den passenden Sicherheitspartner?",
-    ctaDescription: "Wir beraten Sie persönlich und entwickeln eine passende Lösung.",
-    ctaButton: "JETZT KONTAKTIEREN",
     imageAlt: "Sicherheitsdienst in Frankfurt am Main",
   },
   en: {
@@ -138,9 +136,6 @@ const pageCopy = {
       ["Reliable presence", "Attentive support throughout the agreed assignment."],
       ["Discretion & trust", "A respectful and responsible approach."],
     ],
-    ctaTitle: "Looking for the right security partner?",
-    ctaDescription: "We will advise you personally and develop a suitable solution.",
-    ctaButton: "CONTACT US NOW",
     imageAlt: "Security services in Frankfurt am Main",
   },
 };
@@ -243,18 +238,7 @@ function Services({ language, setLanguage }) {
           </div>
         </section>
 
-        <section className="relative isolate overflow-hidden bg-[#080808] px-5 py-16 text-center sm:px-8 sm:py-20 lg:px-12 lg:py-24">
-          <img src="/images/frankfurt-security-watch.webp" alt="" loading="lazy" className="absolute inset-0 -z-20 h-full w-full object-cover object-center" />
-          <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(8,8,8,0.9),rgba(8,8,8,0.72),rgba(8,8,8,0.9))]" />
-          <div className="mx-auto max-w-3xl">
-            <p className="mb-3 text-base font-semibold tracking-[0.2em] text-[#E7D7B5]">MV SECURITY</p>
-            <h2 className="text-3xl font-semibold text-white sm:text-4xl">{copy.ctaTitle}</h2>
-            <p className="mt-4 text-lg text-white/80">{copy.ctaDescription}</p>
-            <Button href="/#contact" className="mt-7">
-              {copy.ctaButton}<ArrowRight size={18} aria-hidden="true" />
-            </Button>
-          </div>
-        </section>
+        <ServicesCTA language={language} />
       </main>
       <Footer language={language} />
     </>
