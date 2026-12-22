@@ -85,6 +85,53 @@
   background: linear-gradient(135deg, #fff, #fbf8f2);
 }
 
+.contact-map {
+  display: block;
+  width: 100%;
+  height: clamp(190px, 17vw, 260px);
+  border: 0;
+}
+
+.contact-privacy-modal {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  width: min(620px, calc(100vw - 32px));
+  max-width: none;
+  max-height: min(80vh, 720px);
+  overflow: auto;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  padding: 28px;
+  border: 1px solid #d9c79e;
+  border-radius: 18px;
+  background: #fff;
+  color: #171717;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, .28);
+}
+
+.contact-privacy-modal::backdrop {
+  background: rgba(8, 8, 8, .68);
+  backdrop-filter: blur(3px);
+}
+
+.contact-privacy-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 999px;
+  color: #55431d;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.contact-privacy-close:hover {
+  background: #f4e8c9;
+  color: #171717;
+}
+
 .contact-watermark {
   position: absolute;
   right: 24px;
@@ -109,6 +156,14 @@
 
   .contact-info-card {
     padding: 22px;
+  }
+
+  .contact-map {
+    height: 210px;
+  }
+
+  .contact-privacy-modal {
+    padding: 24px 20px;
   }
 }
 

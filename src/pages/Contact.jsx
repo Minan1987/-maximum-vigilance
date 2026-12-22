@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowRight, CalendarCheck, ChevronDown, LockKeyhole,
-  Mail, MapPin, Send, ShieldCheck,
+  Mail, MapPin, Send, ShieldCheck, X,
 } from "lucide-react";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
@@ -19,6 +19,12 @@ const content = {
     formTitle: "Kontaktformular", formIntro: "Senden Sie uns Ihre Anfrage – wir melden uns schnellstmöglich bei Ihnen.",
     firstName: "Vorname", lastName: "Nachname", emailAddress: "E-Mail-Adresse", phone: "Telefonnummer (optional)",
     subject: "Betreff wählen", message: "Ihre Nachricht", privacyStart: "Ich habe die", privacyLink: "Datenschutzhinweise", privacyEnd: "gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung meiner Anfrage zu.",
+    privacyTitle: "Datenschutzhinweise zur Kontaktanfrage",
+    privacyDetails: [
+      ["Welche Daten?", "Die mit * gekennzeichneten Angaben (Vor- und Nachname, E-Mail-Adresse, Betreff und Nachricht) sind erforderlich. Ihre Telefonnummer ist freiwillig."],
+      ["Wofür werden sie verwendet?", "Wir verwenden die Angaben, um Ihre Anfrage zu prüfen und zu beantworten. Mit dem Absenden werden die Formulardaten zur Bearbeitung an MV SECURITY übermittelt."],
+      ["Einwilligung und Ihre Rechte", "Die Verarbeitung erfolgt auf Grundlage Ihrer Einwilligung. Sie können eine erteilte Einwilligung für die Zukunft widerrufen oder Fragen zu Ihren Daten an info@maximum-vigilance.de richten."],
+    ],
     send: "Nachricht senden", sending: "Wird gesendet…", required: "Bitte füllen Sie alle Pflichtfelder aus und stimmen Sie der Datenschutzerklärung zu.",
     success: "Vielen Dank. Ihre Nachricht wurde versendet.", failure: "Ihre Nachricht konnte derzeit nicht gesendet werden. Bitte versuchen Sie es später erneut oder schreiben Sie an info@maximum-vigilance.de.",
     unavailable: "Das Kontaktformular ist derzeit nicht verbunden. Bitte schreiben Sie an info@maximum-vigilance.de.",
@@ -36,6 +42,7 @@ const content = {
       ["Wie kann ich den Service anfordern?", "Nutzen Sie das Kontaktformular oder schreiben Sie direkt an info@maximum-vigilance.de. Wir besprechen anschließend die Anforderungen und nächsten Schritte."],
       ["Bieten Sie auch technische Sicherheitssysteme an?", "Wir klären im Gespräch, welche organisatorischen und technischen Maßnahmen für Ihren Bedarf relevant sind und welche Leistungen vereinbart werden können."],
     ],
+    mapTitle: "Unternehmensanschrift", mapOpen: "In Google Maps öffnen",
     subjects: ["Allgemeine Anfrage", "Sicherheitsdienst", "Objektschutz", "Veranstaltungssicherheit", "Empfangs- & Sicherheitsdienste", "VIP- & Personenschutz", "Sonstiges"],
   },
   en: {
@@ -48,6 +55,12 @@ const content = {
     formTitle: "Contact form", formIntro: "Send us your enquiry and we will get back to you as soon as possible.",
     firstName: "First name", lastName: "Last name", emailAddress: "Email address", phone: "Phone number (optional)",
     subject: "Choose a subject", message: "Your message", privacyStart: "I have read the", privacyLink: "privacy information", privacyEnd: "and agree to the processing of my data to handle this enquiry.",
+    privacyTitle: "Privacy information for your enquiry",
+    privacyDetails: [
+      ["What data?", "Fields marked * (first name, last name, email address, subject and message) are required. Your phone number is optional."],
+      ["How is it used?", "We use the details to review and respond to your enquiry. When you submit the form, its data is sent to MV SECURITY for handling."],
+      ["Consent and your rights", "Processing is based on your consent. You may withdraw consent for future processing or direct questions about your data to info@maximum-vigilance.de."],
+    ],
     send: "Send message", sending: "Sending…", required: "Complete the required fields and accept the privacy terms.",
     success: "Thank you. Your message has been sent.", failure: "Your message could not be sent right now. Please try again later or email info@maximum-vigilance.de.",
     unavailable: "The contact form is not connected at this time. Please email info@maximum-vigilance.de.",
@@ -65,16 +78,29 @@ const content = {
       ["How can I request a service?", "Use the contact form or email info@maximum-vigilance.de directly. We can then discuss your requirements and next steps."],
       ["Do you also provide technical security systems?", "We can discuss which organizational and technical measures are relevant to your needs and what services can be agreed."],
     ],
+    mapTitle: "Company address", mapOpen: "Open in Google Maps",
     subjects: ["General enquiry", "Security services", "Property protection", "Event security", "Reception & security services", "VIP & personal protection", "Other"],
   },
 };
 
 const apiEndpoint = import.meta.env.VITE_CONTACT_API_URL;
+const companyAddress = "Rossertstraße 5, 65830 Kriftel, Deutschland";
+const companyMapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(companyAddress)}&output=embed`;
 
 function Contact({ language, setLanguage }) {
   const copy = content[language] ?? content.de;
   const [status, setStatus] = useState({ type: "", message: "" });
   const [isSending, setIsSending] = useState(false);
+  const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
+  const privacyDialogRef = useRef(null);
+  const privacyTriggerRef = useRef(null);
+
+  useEffect(() => {
+    const dialog = privacyDialogRef.current;
+    if (!dialog) return;
+    if (isPrivacyOpen && !dialog.open) dialog.showModal();
+    if (!isPrivacyOpen && dialog.open) dialog.close();
+  }, [isPrivacyOpen]);
 
   async function submitContact(event) {
     event.preventDefault();
@@ -130,7 +156,7 @@ function Contact({ language, setLanguage }) {
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#38342d] sm:text-lg">{copy.partnerText}</p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Button href="#contact-form">{copy.request}<ArrowRight size={18} aria-hidden="true" /></Button>
-                <Button href="mailto:info@maximum-vigilance.de?subject=R%C3%BCckruf%20anfordern" variant="outline" className="border-[#c5a15b] bg-transparent text-[#704d0b] hover:bg-[#f1e7d2] hover:text-[#4f3507] focus-visible:ring-offset-[#f7f4ed]">{copy.callback}</Button>
+                <Button href="mailto:info@maximum-vigilance.de?subject=R%C3%BCckruf%20anfordern" variant="outline-light">{copy.callback}</Button>
               </div>
             </div>
             <div className="contact-info-card rounded-2xl p-6 text-white shadow-[0_16px_40px_rgba(12,12,12,.18)] sm:p-8">
@@ -172,7 +198,7 @@ function Contact({ language, setLanguage }) {
                 <div className="contact-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex="-1" autoComplete="off" /></label></div>
                 <label className="flex cursor-pointer items-start gap-3 text-base leading-relaxed text-[#302d29]">
                   <input className="contact-checkbox mt-1" type="checkbox" name="privacy_consent" value="yes" required />
-                  <span>{copy.privacyStart} <a href="/#datenschutz" className="font-semibold text-[#95680e] underline decoration-[#c5a15b] underline-offset-2">{copy.privacyLink}</a> {copy.privacyEnd} *</span>
+                  <span>{copy.privacyStart} <button ref={privacyTriggerRef} type="button" className="font-semibold text-[#95680e] underline decoration-[#c5a15b] underline-offset-2 hover:text-[#6f4a08] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#95680e]" aria-haspopup="dialog" aria-expanded={isPrivacyOpen} onClick={() => setIsPrivacyOpen(true)}>{copy.privacyLink}</button> {copy.privacyEnd} *</span>
                 </label>
                 <div className="pt-1"><Button as="button" type="submit" disabled={isSending} className="w-full">{isSending ? copy.sending : <>{copy.send}<Send size={18} aria-hidden="true" /></>}</Button></div>
                 <p aria-live="polite" role={status.type === "error" ? "alert" : undefined} className={`min-h-6 text-base ${status.type === "success" ? "text-green-800" : "text-red-800"}`}>{status.message}</p>
@@ -189,8 +215,32 @@ function Contact({ language, setLanguage }) {
                   </div>
                 ))}
               </div>
+              <div className="relative mt-8 overflow-hidden rounded-xl border border-[#d9c79e] bg-white shadow-[0_8px_24px_rgba(37,25,8,.08)]">
+                <iframe
+                  title={copy.mapTitle}
+                  src={companyMapUrl}
+                  className="contact-map"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  allowFullScreen
+                />
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#eee8dc] px-4 py-3 text-base">
+                  <span className="font-medium text-[#302d29]">{companyAddress}</span>
+                  <a className="font-semibold text-[#95680e] underline decoration-[#c5a15b] underline-offset-2 transition-colors hover:text-[#6f4a08]" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(companyAddress)}`} target="_blank" rel="noreferrer">{copy.mapOpen}</a>
+                </div>
+              </div>
             </aside>
           </div>
+          <dialog ref={privacyDialogRef} className="contact-privacy-modal" aria-labelledby="contact-privacy-title" onClose={() => { setIsPrivacyOpen(false); privacyTriggerRef.current?.focus(); }} onClick={(event) => { if (event.target === event.currentTarget) setIsPrivacyOpen(false); }}>
+                <button type="button" className="contact-privacy-close" aria-label={language === "de" ? "Schließen" : "Close"} onClick={() => setIsPrivacyOpen(false)}><X size={22} aria-hidden="true" /></button>
+                <p className="text-base font-semibold tracking-[0.14em] text-gold-dark">{copy.privacyLink}</p>
+                <h2 id="contact-privacy-title" className="mt-2 pr-8 text-2xl font-semibold leading-tight text-[#141414]">{copy.privacyTitle}</h2>
+                <div className="mt-5 grid gap-4 text-base leading-relaxed text-[#3d3a35]">
+                  {copy.privacyDetails.map(([heading, detail]) => <p key={heading}><strong className="text-[#171717]">{heading}</strong><br />{detail}</p>)}
+                </div>
+                <a className="mt-5 inline-block text-base font-semibold text-[#95680e] underline decoration-[#c5a15b] underline-offset-2" href="mailto:info@maximum-vigilance.de">info@maximum-vigilance.de</a>
+                <div className="mt-6 flex justify-end"><Button type="button" onClick={() => setIsPrivacyOpen(false)}>{language === "de" ? "Schließen" : "Close"}</Button></div>
+          </dialog>
         </section>
 
         <section className="contact-faq px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
