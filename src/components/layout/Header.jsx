@@ -2,40 +2,41 @@ import { useState } from "react";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import LanguageSwitcher from "./LanguageSwitcher";
+import Button from "../common/Button";
 
 const navigation = {
   de: [
     { label: "Startseite", href: "/" },
     { label: "Über uns", href: "/about" },
-    { label: "Leistungen", href: "/#services", dropdown: true },
+    { label: "Leistungen", href: "/services", dropdown: true },
     { label: "Referenzen", href: "/#references" },
-    { label: "Karriere", href: "/#careers" },
+    { label: "Karriere", href: "/karriere" },
     { label: "Kontakt", href: "/#contact" },
   ],
   en: [
     { label: "Home", href: "/" },
     { label: "About us", href: "/about" },
-    { label: "Services", href: "/#services", dropdown: true },
+    { label: "Services", href: "/services", dropdown: true },
     { label: "References", href: "/#references" },
-    { label: "Careers", href: "/#careers" },
+    { label: "Careers", href: "/karriere" },
     { label: "Contact", href: "/#contact" },
   ],
 };
 
 const serviceSubmenu = {
   de: [
-    ["Sicherheitsdienst & Bewachung", "/#service-security"],
-    ["Objektschutz", "/#service-property-protection"],
-    ["Veranstaltungssicherheit", "/#service-event-security"],
-    ["Empfangs- & Sicherheitsdienste", "/#service-reception"],
-    ["VIP- & Personenschutz", "/#service-vip-protection"],
+    ["Sicherheitsdienst & Bewachung", "/services#service-security"],
+    ["Objektschutz", "/services#service-property-protection"],
+    ["Veranstaltungssicherheit", "/services#service-event-security"],
+    ["Empfangs- & Sicherheitsdienste", "/services#service-reception"],
+    ["VIP- & Personenschutz", "/services#service-vip-protection"],
   ],
   en: [
-    ["Security Services & Guarding", "/#service-security"],
-    ["Property Protection", "/#service-property-protection"],
-    ["Event Security", "/#service-event-security"],
-    ["Reception & Security Services", "/#service-reception"],
-    ["VIP & Personal Protection", "/#service-vip-protection"],
+    ["Security Services & Guarding", "/services#service-security"],
+    ["Property Protection", "/services#service-property-protection"],
+    ["Event Security", "/services#service-event-security"],
+    ["Reception & Security Services", "/services#service-reception"],
+    ["VIP & Personal Protection", "/services#service-vip-protection"],
   ],
 };
 
@@ -94,7 +95,7 @@ function Header({ language, setLanguage }) {
             }`;
 
             if (!item.dropdown) {
-              if (item.href === "/" || item.href === "/about") {
+              if (item.href === "/" || item.href === "/about" || item.href === "/karriere") {
                 return <Link key={item.href} to={item.href} className={linkClass}>{item.label}</Link>;
               }
               return <a key={item.href} href={item.href} className={linkClass}>{item.label}</a>;
@@ -123,7 +124,9 @@ function Header({ language, setLanguage }) {
 
         <div className="flex items-center gap-3 lg:hidden">
           <LanguageSwitcher language={language} setLanguage={setLanguage} />
-          <button
+          <Button
+            as="button"
+            variant="bare"
             type="button"
             aria-label={menuOpen ? (language === "de" ? "Menü schließen" : "Close menu") : (language === "de" ? "Menü öffnen" : "Open menu")}
             aria-expanded={menuOpen}
@@ -132,7 +135,7 @@ function Header({ language, setLanguage }) {
             className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition-colors hover:border-gold hover:text-gold"
           >
             {menuOpen ? <X size={22} /> : <Menu size={22} />}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -146,7 +149,7 @@ function Header({ language, setLanguage }) {
             const isActive = item.href === pathname;
             if (!item.dropdown) {
               const className = `flex min-h-12 items-center justify-between border-b border-white/10 text-base transition-colors last:border-b-0 hover:text-gold ${isActive ? "text-gold" : "text-white"}`;
-              if (item.href === "/" || item.href === "/about") {
+              if (item.href === "/" || item.href === "/about" || item.href === "/karriere") {
                 return <Link key={item.href} to={item.href} onClick={closeMenu} className={className}>{item.label}</Link>;
               }
               return (
@@ -160,9 +163,9 @@ function Header({ language, setLanguage }) {
               <div key={item.href} className="border-b border-white/10">
                 <div className="flex min-h-12 items-center">
                   <a href={item.href} onClick={closeMenu} className="flex min-h-12 flex-1 items-center text-base text-white transition-colors hover:text-gold">{item.label}</a>
-                  <button type="button" aria-label={language === "de" ? "Leistungen anzeigen" : "Show services"} aria-expanded={mobileServicesOpen} onClick={() => setMobileServicesOpen((open) => !open)} className="flex h-11 w-11 items-center justify-center text-white transition-colors hover:text-gold">
+                  <Button as="button" variant="bare" type="button" aria-label={language === "de" ? "Leistungen anzeigen" : "Show services"} aria-expanded={mobileServicesOpen} onClick={() => setMobileServicesOpen((open) => !open)} className="flex h-11 w-11 items-center justify-center text-white transition-colors hover:text-gold">
                     <ChevronDown size={17} aria-hidden="true" className={`transition-transform ${mobileServicesOpen ? "rotate-180" : ""}`} />
-                  </button>
+                  </Button>
                 </div>
                 {mobileServicesOpen && (
                   <div className="pb-2 pl-3">

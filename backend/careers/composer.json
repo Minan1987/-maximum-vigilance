@@ -1,0 +1,9 @@
+{
+  "name": "mv-security/careers-mailer",
+  "description": "Secure application form mailer for MV SECURITY careers",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "phpmailer/phpmailer": "^6.9"
+  }
+}

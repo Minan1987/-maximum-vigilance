@@ -1,4 +1,5 @@
 import { ArrowRight, Building2, ShieldCheck, UsersRound } from "lucide-react";
+import Button from "../common/Button";
 import { siteConfig } from "../../data/siteConfig";
 
 const content = {
@@ -53,13 +54,13 @@ function AboutSection({ language }) {
           <p className="mt-4 text-base leading-relaxed text-white/75">
             {copy.description}
           </p>
-          <a
+          <Button
             href="/about"
-            className="mt-5 inline-flex min-h-12 w-fit items-center gap-3 rounded-lg bg-gradient-to-r from-[#d8aa4a] to-[#f0ca75] px-5 text-base font-semibold text-[#15110a] transition hover:-translate-y-0.5 hover:brightness-110"
+            className="mt-5 w-fit"
           >
             {copy.cta}
             <ArrowRight size={18} aria-hidden="true" />
-          </a>
+          </Button>
         </div>
 
         <div className="flex flex-col justify-center gap-5 border-t border-white/10 px-6 py-8 sm:px-10 lg:border-l lg:border-t-0 lg:px-6 lg:py-10">

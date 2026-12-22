@@ -10,6 +10,8 @@
 }
 
 :root {
+  --internal-page-hero-height: 500px;
+  --internal-page-header-height: 72px;
   font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -54,6 +56,36 @@ img {
 
 #root {
   min-height: 100vh;
+}
+
+.internal-page-hero {
+  height: var(--internal-page-hero-height);
+}
+
+.internal-page-hero__image {
+  position: absolute;
+  z-index: 0;
+  top: var(--internal-page-header-height);
+  left: 0;
+  width: 100%;
+  height: calc(100% - var(--internal-page-header-height));
+  object-fit: cover;
+}
+
+.internal-page-hero__overlay {
+  position: absolute;
+  z-index: 1;
+  top: var(--internal-page-header-height);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 1023px) {
+  :root {
+    --internal-page-header-height: 64px;
+  }
 }
 
 @media (min-width: 1024px) {

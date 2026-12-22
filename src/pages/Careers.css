@@ -1,0 +1,214 @@
+/* Careers-only layout and controls. Keep the shared site chrome untouched. */
+.careers-page {
+  width: 100%;
+  background: #f3ead9;
+  color: #171717;
+}
+
+.careers-page .careers-banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #171717;
+  padding-top: 72px;
+}
+
+.careers-page .careers-banner__image {
+  max-width: none;
+  object-fit: cover;
+  object-position: 18% 48%;
+}
+
+.careers-page .careers-content {
+  position: relative;
+  overflow: hidden;
+  padding-top: 20px;
+  background: radial-gradient(ellipse at 50% 0%, #fffdf9 0%, #f8f4ec 52%, #f2e6d1 100%);
+  color: #171717;
+}
+
+.careers-page .careers-content__inner {
+  width: 100%;
+  max-width: 1320px;
+  margin-inline: auto;
+}
+
+.careers-page .careers-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.48fr);
+  align-items: start;
+  gap: 36px;
+}
+
+.careers-page .careers-intro,
+.careers-page .careers-form-card {
+  min-width: 0;
+}
+
+.careers-page .careers-qr-card {
+  display: grid;
+  grid-template-columns: minmax(0, 140px) minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  max-width: 100%;
+  padding: 18px;
+  border-radius: 16px;
+  background: #111;
+  color: #fff;
+}
+
+.careers-page .careers-qr-code {
+  position: relative;
+  display: block;
+  width: 140px;
+  height: 140px;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.careers-page .careers-qr-code__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.careers-page .careers-qr-code__logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 23%;
+  height: 23%;
+  max-width: none;
+  padding: 3px;
+  border-radius: 50%;
+  background: #fff;
+  object-fit: contain;
+  transform: translate(-50%, -50%);
+}
+
+.careers-page .careers-form-card {
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  background: #fff;
+  color: #171717;
+  padding: 30px;
+  box-shadow: 0 14px 45px rgba(37, 25, 8, 0.12);
+}
+
+.careers-page .careers-form-card label,
+.careers-page .careers-form-card legend {
+  color: #171717;
+}
+
+.careers-page .careers-form-card input:not([type="radio"]):not([type="checkbox"]):not([type="file"]),
+.careers-page .careers-form-card select,
+.careers-page .careers-form-card textarea {
+  box-sizing: border-box;
+  min-height: 42px;
+  border: 1px solid #b9b9b9;
+  border-radius: 6px;
+  background-color: #fff;
+  color: #171717;
+  font: inherit;
+}
+
+.careers-page .careers-form-card input::placeholder,
+.careers-page .careers-form-card textarea::placeholder {
+  color: #777;
+  opacity: 1;
+}
+
+.careers-page .careers-form-card input[type="radio"],
+.careers-page .careers-form-card input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  accent-color: #b8862c;
+}
+
+.careers-page .careers-form-card input[type="file"] {
+  max-width: 100%;
+  color: #333;
+  font-size: 16px;
+}
+
+@media (max-width: 1023px) {
+  .careers-page .careers-banner {
+    padding-top: 64px;
+  }
+
+  .careers-page .careers-banner__image {
+    object-position: 10% center;
+  }
+
+  .careers-page .careers-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .careers-page .careers-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
+    align-items: start;
+    column-gap: 24px;
+  }
+
+  .careers-page .careers-intro > h2,
+  .careers-page .careers-intro > .careers-accent-rule,
+  .careers-page .careers-intro > p {
+    grid-column: 1;
+  }
+
+  .careers-page .careers-intro > .careers-benefits {
+    grid-column: 1;
+  }
+
+  .careers-page .careers-qr-card {
+    grid-column: 2;
+    grid-row: 1 / span 4;
+    grid-template-columns: minmax(0, 112px) minmax(0, 1fr);
+    margin-top: 0;
+  }
+
+  .careers-page .careers-qr-code {
+    width: 112px;
+    height: 112px;
+  }
+}
+
+@media (max-width: 639px) {
+  .careers-page .careers-banner__image {
+    object-position: 0% center;
+  }
+
+  .careers-page .careers-content {
+    padding-top: 18px;
+  }
+
+  .careers-page .careers-layout {
+    margin-top: 24px;
+    gap: 24px;
+  }
+
+  .careers-page .careers-intro {
+    display: block;
+  }
+
+  .careers-page .careers-qr-card {
+    grid-template-columns: minmax(0, 96px) minmax(0, 1fr);
+    gap: 13px;
+    padding: 14px;
+  }
+
+  .careers-page .careers-qr-code {
+    width: 96px;
+    height: 96px;
+  }
+
+  .careers-page .careers-form-card {
+    padding: 18px;
+  }
+}

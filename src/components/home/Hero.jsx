@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ShieldCheck, Phone } from "lucide-react";
+import Button from "../common/Button";
 
 const slides = ["/images/sunset-security-guard-frankfurt.webp", "/images/frankfurt-security-watch.webp"];
 
@@ -76,35 +77,34 @@ function Hero({ language }) {
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:gap-4">
-            <a
+            <Button
               href="#services"
-              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-gold bg-gradient-to-r from-[#d8aa4a] to-[#f0ca75] px-5 text-base font-semibold text-[#15110a] shadow-[0_8px_30px_rgba(214,174,85,0.2)] transition duration-300 hover:-translate-y-0.5 hover:brightness-110"
             >
               {text.services}
               <ShieldCheck size={19} aria-hidden="true" />
-            </a>
-            <a
+            </Button>
+            <Button
               href="#contact"
-              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-lg border border-white/65 bg-black/20 px-5 text-base font-medium text-white backdrop-blur-sm transition duration-300 hover:border-gold hover:bg-black/50 hover:text-gold-light"
+              variant="outline"
             >
               <Phone size={18} aria-hidden="true" />{text.contact}
-            </a>
+            </Button>
           </div>
 
         </div>
       </div>
       <div className="absolute bottom-3 right-4 z-10 flex items-center gap-2 sm:bottom-4 sm:right-6">
-        <button type="button" onClick={showPreviousSlide} aria-label={text.previous} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/45 bg-black/45 text-white transition-colors hover:border-gold hover:text-gold-light">
+        <Button as="button" variant="bare" type="button" onClick={showPreviousSlide} aria-label={text.previous} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/45 bg-black/45 text-white transition-colors hover:border-gold hover:text-gold-light">
           <ArrowLeft size={18} aria-hidden="true" />
-        </button>
+        </Button>
         <div role="group" className="flex items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-2" aria-label={`${text.slide} ${activeSlide + 1} of ${slides.length}`}>
           {slides.map((slide, index) => (
-            <button key={slide} type="button" onClick={() => setActiveSlide(index)} aria-label={`${text.slide} ${index + 1}`} aria-current={activeSlide === index ? "step" : undefined} className={`h-2.5 rounded-full transition-all ${activeSlide === index ? "w-6 bg-gold-light" : "w-2.5 bg-white/70 hover:bg-white"}`} />
+            <Button key={slide} as="button" variant="bare" type="button" onClick={() => setActiveSlide(index)} aria-label={`${text.slide} ${index + 1}`} aria-current={activeSlide === index ? "step" : undefined} className={`h-2.5 rounded-full transition-all ${activeSlide === index ? "w-6 bg-gold-light" : "w-2.5 bg-white/70 hover:bg-white"}`} />
           ))}
         </div>
-        <button type="button" onClick={showNextSlide} aria-label={text.next} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/45 bg-black/45 text-white transition-colors hover:border-gold hover:text-gold-light">
+        <Button as="button" variant="bare" type="button" onClick={showNextSlide} aria-label={text.next} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/45 bg-black/45 text-white transition-colors hover:border-gold hover:text-gold-light">
           <ArrowRight size={18} aria-hidden="true" />
-        </button>
+        </Button>
       </div>
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
     </section>

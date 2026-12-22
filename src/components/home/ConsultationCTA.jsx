@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import Button from "../common/Button";
 
 const content = {
   de: {
@@ -29,13 +30,13 @@ function ConsultationCTA({ language }) {
         <p className="relative z-10 flex-1 px-6 py-6 text-xl font-medium leading-snug text-white sm:px-8 md:py-7 md:pl-[38%] md:text-[22px]">
           {copy.message}
         </p>
-        <a
+        <Button
           href="#contact"
-          className="relative z-10 m-5 mt-0 inline-flex min-h-12 items-center justify-center gap-3 self-center rounded-lg bg-gradient-to-r from-[#d8aa4a] to-[#f0ca75] px-5 text-base font-semibold text-[#15110a] shadow-[0_8px_24px_rgba(214,174,85,0.2)] transition hover:-translate-y-0.5 hover:brightness-110 md:mx-8 md:my-0 md:shrink-0"
+          className="relative z-10 m-5 mt-0 self-center md:mx-8 md:my-0 md:shrink-0"
         >
           {copy.cta}
           <ArrowRight size={18} aria-hidden="true" />
-        </a>
+        </Button>
       </div>
     </section>
   );

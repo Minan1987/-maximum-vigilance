@@ -22,17 +22,17 @@ const navLinks = {
   de: [
     ["Startseite", "/"],
     ["Über uns", "/about"],
-    ["Leistungen", "/#services"],
+    ["Leistungen", "/services"],
     ["Referenzen", "/#references"],
-    ["Karriere", "/#careers"],
+    ["Karriere", "/karriere"],
     ["Kontakt", "/#contact"],
   ],
   en: [
     ["Home", "/"],
     ["About us", "/about"],
-    ["Services", "/#services"],
+    ["Services", "/services"],
     ["References", "/#references"],
-    ["Careers", "/#careers"],
+    ["Careers", "/karriere"],
     ["Contact", "/#contact"],
   ],
 };
@@ -89,7 +89,7 @@ function Footer({ language }) {
           <ul className="space-y-2">
             {serviceLinks[language].map((label) => (
               <li key={label}>
-                <a href="/#services" className="text-base leading-relaxed text-white/70 transition-colors hover:text-gold-light">{label}</a>
+                <a href="/services" className="text-base leading-relaxed text-white/70 transition-colors hover:text-gold-light">{label}</a>
               </li>
             ))}
           </ul>

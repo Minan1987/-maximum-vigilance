@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
+import Button from "../components/common/Button";
 import { siteConfig } from "../data/siteConfig";
 
 const aboutContent = {
@@ -84,14 +85,14 @@ function About({ language, setLanguage }) {
     <>
       <Header language={language} setLanguage={setLanguage} />
       <main>
-        <section aria-label={language === "de" ? "Empfangsbereich von MV SECURITY" : "MV SECURITY reception lobby"} className="relative isolate h-[500px] overflow-hidden bg-[#090909] pt-[64px] lg:pt-[72px]">
+        <section aria-label={language === "de" ? "Empfangsbereich von MV SECURITY" : "MV SECURITY reception lobby"} className="internal-page-hero relative isolate overflow-hidden bg-[#090909] pt-[64px] lg:pt-[72px]">
           <img
             src="/images/about-lobby.webp"
             alt=""
             fetchPriority="high"
-            className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_27%]"
+            className="internal-page-hero__image object-[center_27%]"
           />
-          <div className="absolute inset-0 -z-10 bg-black/10" />
+          <div className="internal-page-hero__overlay" />
         </section>
 
         <section className="border-b border-white/[0.06] bg-[#0b0c0d] px-5 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-14">
@@ -116,17 +117,17 @@ function About({ language, setLanguage }) {
         <section className="border-b border-white/[0.06] bg-[#0b0c0d] px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
           <div className="mx-auto grid max-w-[1440px] items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16">
             <div className="relative overflow-hidden rounded-2xl border border-gold/25 shadow-[0_20px_60px_rgba(0,0,0,0.3)] lg:order-2">
-              <img src="/images/about-story-guard.webp" alt={copy.imageStoryAlt} loading="lazy" className="aspect-[16/10] w-full object-cover object-center sm:aspect-[16/9]" />
+              <img src="/images/about-story-guard.webp" alt={copy.imageStoryAlt} loading="lazy" className="aspect-[16/10] w-full object-cover object-[65%_center] sm:aspect-[16/9]" />
             </div>
             <div className="py-2 lg:order-1">
               <p className="mb-3 text-base font-semibold tracking-[0.2em] text-gold">{copy.storyEyebrow}</p>
               <h2 className="text-3xl font-semibold leading-tight text-white sm:text-4xl">{copy.storyTitle}</h2>
               <p className="mt-6 text-lg leading-relaxed text-white/85">{copy.story}</p>
               <p className="mt-4 text-base leading-relaxed text-white/65">{copy.storyDetail}</p>
-              <a href="#mission-values" className="mt-7 inline-flex min-h-12 items-center gap-3 rounded-lg bg-gradient-to-r from-[#d8aa4a] to-[#f0ca75] px-5 text-base font-semibold text-[#15110a] transition hover:-translate-y-0.5 hover:brightness-110">
+              <Button href="#mission-values" className="mt-7">
                 {language === "de" ? "Unsere Werte" : "Our values"}
                 <ArrowRight size={18} aria-hidden="true" />
-              </a>
+              </Button>
             </div>
           </div>
         </section>
