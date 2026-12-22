@@ -25,7 +25,7 @@ const navLinks = {
     ["Leistungen", "/services"],
     ["Referenzen", "/referenzen"],
     ["Karriere", "/karriere"],
-    ["Kontakt", "/#contact"],
+    ["Kontakt", "/contact"],
   ],
   en: [
     ["Home", "/"],
@@ -33,7 +33,7 @@ const navLinks = {
     ["Services", "/services"],
     ["References", "/referenzen"],
     ["Careers", "/karriere"],
-    ["Contact", "/#contact"],
+    ["Contact", "/contact"],
   ],
 };
 

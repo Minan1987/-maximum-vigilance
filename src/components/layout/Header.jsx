@@ -11,7 +11,7 @@ const navigation = {
     { label: "Leistungen", href: "/services", dropdown: true },
     { label: "Referenzen", href: "/referenzen" },
     { label: "Karriere", href: "/karriere" },
-    { label: "Kontakt", href: "/#contact" },
+    { label: "Kontakt", href: "/contact" },
   ],
   en: [
     { label: "Home", href: "/" },
@@ -19,7 +19,7 @@ const navigation = {
     { label: "Services", href: "/services", dropdown: true },
     { label: "References", href: "/referenzen" },
     { label: "Careers", href: "/karriere" },
-    { label: "Contact", href: "/#contact" },
+    { label: "Contact", href: "/contact" },
   ],
 };
 
@@ -95,7 +95,7 @@ function Header({ language, setLanguage }) {
             }`;
 
             if (!item.dropdown) {
-              if (item.href === "/" || item.href === "/about" || item.href === "/karriere" || item.href === "/referenzen") {
+              if (item.href === "/" || item.href === "/about" || item.href === "/karriere" || item.href === "/referenzen" || item.href === "/contact") {
                 return <Link key={item.href} to={item.href} className={linkClass}>{item.label}</Link>;
               }
               return <a key={item.href} href={item.href} className={linkClass}>{item.label}</a>;
@@ -149,7 +149,7 @@ function Header({ language, setLanguage }) {
             const isActive = item.href === pathname;
             if (!item.dropdown) {
               const className = `flex min-h-12 items-center justify-between border-b border-white/10 text-base transition-colors last:border-b-0 hover:text-gold ${isActive ? "text-gold" : "text-white"}`;
-              if (item.href === "/" || item.href === "/about" || item.href === "/karriere" || item.href === "/referenzen") {
+              if (item.href === "/" || item.href === "/about" || item.href === "/karriere" || item.href === "/referenzen" || item.href === "/contact") {
                 return <Link key={item.href} to={item.href} onClick={closeMenu} className={className}>{item.label}</Link>;
               }
               return (

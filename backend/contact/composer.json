@@ -1,0 +1,9 @@
+{
+  "name": "mv-security/contact-mailer",
+  "description": "Secure contact form mailer for MV SECURITY",
+  "type": "project",
+  "require": {
+    "php": ">=8.1",
+    "phpmailer/phpmailer": "^6.9"
+  }
+}

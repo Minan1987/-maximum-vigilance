@@ -1,0 +1,123 @@
+.contact-page {
+  color: #141414;
+}
+
+.contact-hero-image {
+  object-position: center top;
+}
+
+.contact-intro,
+.contact-overview,
+.contact-form-section {
+  background: #f7f4ed;
+}
+
+.contact-info-card {
+  background: radial-gradient(ellipse at 85% 10%, rgba(214, 174, 85, 0.1), transparent 38%), linear-gradient(135deg, #171a1d, #0b0c0d);
+}
+
+.contact-info-icon,
+.contact-benefit-icon {
+  display: grid;
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border-radius: 12px;
+  color: #a97613;
+  background: #f4e8c9;
+}
+
+.contact-label {
+  display: grid;
+  gap: 7px;
+  color: #1b1b1b;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.contact-label input,
+.contact-label select,
+.contact-label textarea {
+  width: 100%;
+  min-height: 46px;
+  border: 1px solid #c9c7c2;
+  border-radius: 9px;
+  background: #fff;
+  padding: 10px 12px;
+  color: #171717;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  outline: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.contact-label textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.contact-label input:focus,
+.contact-label select:focus,
+.contact-label textarea:focus {
+  border-color: #b98c36;
+  box-shadow: 0 0 0 3px rgba(197, 161, 91, 0.2);
+}
+
+.contact-checkbox {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 auto;
+  accent-color: #b78a32;
+}
+
+.contact-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.contact-benefits {
+  overflow: hidden;
+  background: linear-gradient(135deg, #fff, #fbf8f2);
+}
+
+.contact-watermark {
+  position: absolute;
+  right: 24px;
+  top: 24px;
+  color: rgba(197, 161, 91, 0.08);
+  font: 700 150px/1 Georgia, serif;
+  pointer-events: none;
+}
+
+.contact-faq {
+  background: radial-gradient(ellipse at 8% 50%, rgba(214, 174, 85, 0.07), transparent 35%), #0b0c0d;
+}
+
+.contact-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .contact-hero-image {
+    object-position: 82% center;
+  }
+
+  .contact-info-card {
+    padding: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-label input,
+  .contact-label select,
+  .contact-label textarea,
+  .contact-faq-item,
+  .contact-faq-item svg {
+    transition: none;
+  }
+}

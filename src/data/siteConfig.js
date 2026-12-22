@@ -26,8 +26,8 @@ export const siteConfig = {
     },
     {
       name: "Instagram",
-      href: "https://www.instagram.com/replace-with-mv-security/",
-      isPlaceholder: true,
+      href: "https://www.instagram.com/maximum.vigilance.security/",
+      isPlaceholder: false,
     },
   ],
   // Example figures only. Replace these temporary values with client-confirmed statistics.
