@@ -28,6 +28,12 @@ const content = {
 function Hero({ language }) {
   const text = content[language] ?? content.de;
   const [activeSlide, setActiveSlide] = useState(0);
+  const [isSecondSlideReady, setIsSecondSlideReady] = useState(false);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setIsSecondSlideReady(true), 2500);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
@@ -40,9 +46,11 @@ function Hero({ language }) {
   }, []);
 
   const showPreviousSlide = () => {
+    setIsSecondSlideReady(true);
     setActiveSlide((current) => (current + slides.length - 1) % slides.length);
   };
   const showNextSlide = () => {
+    setIsSecondSlideReady(true);
     setActiveSlide((current) => (current + 1) % slides.length);
   };
 
@@ -52,16 +60,17 @@ function Hero({ language }) {
       aria-labelledby="hero-title"
       className="relative isolate flex min-h-[490px] items-center justify-center overflow-hidden bg-[#080a0b] pt-[72px] sm:min-h-[510px] lg:h-full lg:min-h-0 lg:pt-0"
     >
-      {slides.map((slide, index) => (
+      {slides.map((slide, index) => (index === 0 || isSecondSlideReady ? (
         <img
           key={slide}
           src={slide}
           alt=""
           aria-hidden="true"
           fetchPriority={index === 0 ? "high" : "low"}
+          loading={index === 0 ? "eager" : "lazy"}
           className={`absolute inset-0 -z-20 h-full w-full object-cover object-center transition-opacity duration-700 ${activeSlide === index ? "opacity-100" : "opacity-0"}`}
         />
-      ))}
+      ) : null))}
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(5,7,9,0.48),rgba(5,7,9,0.28)_48%,rgba(5,7,9,0.38)),linear-gradient(0deg,rgba(5,7,9,0.55),transparent_60%,rgba(5,7,9,0.28))]" />
 
       <div className="mx-auto w-full max-w-[800px] px-5 pb-8 pt-8 text-center sm:px-10 lg:px-12">
@@ -78,13 +87,13 @@ function Hero({ language }) {
 
           <div className="mt-7 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:gap-4">
             <Button
-              href="#services"
+              href="/contact"
             >
               {text.services}
               <ShieldCheck size={19} aria-hidden="true" />
             </Button>
             <Button
-              href="#contact"
+              href="/contact"
               variant="outline"
             >
               <Phone size={18} aria-hidden="true" />{text.contact}
@@ -99,7 +108,7 @@ function Hero({ language }) {
         </Button>
         <div role="group" className="flex items-center gap-1.5 rounded-full bg-black/35 px-2.5 py-2" aria-label={`${text.slide} ${activeSlide + 1} of ${slides.length}`}>
           {slides.map((slide, index) => (
-            <Button key={slide} as="button" variant="bare" type="button" onClick={() => setActiveSlide(index)} aria-label={`${text.slide} ${index + 1}`} aria-current={activeSlide === index ? "step" : undefined} className={`h-2.5 rounded-full transition-all ${activeSlide === index ? "w-6 bg-gold-light" : "w-2.5 bg-white/70 hover:bg-white"}`} />
+            <Button key={slide} as="button" variant="bare" type="button" onClick={() => { setIsSecondSlideReady(true); setActiveSlide(index); }} aria-label={`${text.slide} ${index + 1}`} aria-current={activeSlide === index ? "step" : undefined} className={`h-2.5 rounded-full transition-all ${activeSlide === index ? "w-6 bg-gold-light" : "w-2.5 bg-white/70 hover:bg-white"}`} />
           ))}
         </div>
         <Button as="button" variant="bare" type="button" onClick={showNextSlide} aria-label={text.next} className="flex h-10 w-10 items-center justify-center rounded-full border border-white/45 bg-black/45 text-white transition-colors hover:border-gold hover:text-gold-light">
