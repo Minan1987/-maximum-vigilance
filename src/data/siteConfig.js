@@ -20,9 +20,9 @@ export const siteConfig = {
   },
   socialLinks: [
     {
-      name: "LinkedIn",
-      href: "https://www.linkedin.com/company/replace-with-mv-security",
-      isPlaceholder: true,
+      name: "Contact",
+      href: "/contact",
+      isPlaceholder: false,
     },
     {
       name: "Instagram",

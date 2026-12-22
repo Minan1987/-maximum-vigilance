@@ -1,0 +1,80 @@
+/* MV SECURITY design tokens. Keep existing utility names available to current pages. */
+:root {
+  --mv-black: #080808;
+  --mv-graphite: #171717;
+  --mv-card: #151515;
+  --mv-white: #ffffff;
+  --mv-cream: #f7f4ed;
+  --mv-cream-light: #fbf8f2;
+  --mv-gold: #d6ae55;
+  --mv-gold-light: #f2d58a;
+  --mv-gold-soft: #e7d7b5;
+  --mv-gold-dark: #a98745;
+  --mv-text-muted: #b7b7b7;
+  --mv-border-dark: rgba(255, 255, 255, 0.14);
+  --mv-border-light: #dedbd5;
+  --mv-font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --mv-font-display: Georgia, "Times New Roman", serif;
+  --mv-space-section-sm: 2.5rem;
+  --mv-space-section-md: 3rem;
+  --mv-space-section-lg: 4rem;
+  --mv-space-gutter: 1.25rem;
+  --mv-content-width: 90rem;
+  --mv-radius-control: 0.5rem;
+  --mv-radius-card: 0.75rem;
+  --mv-radius-panel: 1rem;
+  --mv-radius-pill: 9999px;
+  --mv-shadow-card: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --mv-shadow-gold: 0 8px 30px rgba(214, 174, 85, 0.2);
+  --mv-shadow-panel: 0 14px 45px rgba(37, 25, 8, 0.12);
+  --mv-motion-fast: 160ms;
+  --mv-motion-standard: 240ms;
+  --mv-motion-slow: 500ms;
+  --mv-ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@theme {
+  --color-gold: #d6ae55;
+  --color-gold-light: #f2d58a;
+  --color-gold-dark: #a98745;
+  --color-gold-soft: #e7d7b5;
+  --color-dark: #0b0b0b;
+  --color-black: #080808;
+  --color-graphite: #171717;
+  --color-card: #151515;
+  --color-cream: #f7f4ed;
+  --color-cream-light: #fbf8f2;
+  --font-sans: "Avenir Next", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: Georgia, "Times New Roman", serif;
+  --spacing-section-sm: 2.5rem;
+  --spacing-section-md: 3rem;
+  --spacing-section-lg: 4rem;
+  --spacing-gutter: 1.25rem;
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --radius-panel: 1rem;
+  --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.25);
+  --shadow-gold: 0 8px 30px rgba(214, 174, 85, 0.2);
+  --shadow-panel: 0 14px 45px rgba(37, 25, 8, 0.12);
+}
+
+.mv-motion-enter {
+  animation: mv-fade-up var(--mv-motion-slow) var(--mv-ease-standard) both;
+}
+
+.mv-motion-hover {
+  transition: transform var(--mv-motion-standard) var(--mv-ease-standard),
+    border-color var(--mv-motion-standard) ease,
+    box-shadow var(--mv-motion-standard) ease,
+    color var(--mv-motion-fast) ease;
+}
+
+@keyframes mv-fade-up {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mv-motion-enter { animation: none; }
+  .mv-motion-hover { transition: none; }
+}

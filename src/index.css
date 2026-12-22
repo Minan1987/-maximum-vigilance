@@ -1,13 +1,6 @@
 
 @import "tailwindcss";
-
-@theme {
-  --color-gold: #D6AE55;
-  --color-gold-light: #F2D58A;
-  --color-gold-dark: #A98745;
-  --color-dark: #0B0B0B;
-  --color-card: #151515;
-}
+@import "./design-system/tokens.css";
 
 :root {
   --internal-page-hero-height: 500px;

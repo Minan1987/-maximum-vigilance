@@ -13,18 +13,25 @@ function Button({
   variant = "primary",
   className = "",
   type,
+  loading = false,
+  disabled = false,
   children,
   ...props
 }) {
   const Element = as ?? (href ? "a" : "button");
   const styles = buttonVariants[variant] ?? buttonVariants.primary;
+  const isDisabled = disabled || loading;
 
   return (
     <Element
       {...props}
       href={href}
       type={Element === "button" ? (type ?? "button") : undefined}
-      className={`${styles} ${className}`.trim()}
+      disabled={Element === "button" ? isDisabled : undefined}
+      aria-disabled={Element !== "button" && isDisabled ? true : undefined}
+      aria-busy={loading || undefined}
+      data-variant={variant}
+      className={`${styles} ${isDisabled && Element !== "button" ? "pointer-events-none opacity-70" : ""} ${className}`.trim()}
     >
       {children}
     </Element>

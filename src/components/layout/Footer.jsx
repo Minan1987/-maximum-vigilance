@@ -57,7 +57,7 @@ const serviceLinks = {
 function Footer({ language }) {
   const copy = footerCopy[language] ?? footerCopy.de;
   const address = siteConfig.contact.address[language] ?? siteConfig.contact.address.de;
-  const socialIcon = { LinkedIn: AtSign, Instagram: Camera };
+  const socialIcon = { Contact: AtSign, Instagram: Camera };
 
   return (
     <footer id="contact" className="border-t border-white/10 bg-[radial-gradient(ellipse_at_55%_0%,rgba(214,174,85,0.06),transparent_55%),#080909] px-5 pb-6 pt-10 sm:px-8 sm:pt-12 lg:px-12">
@@ -120,13 +120,14 @@ function Footer({ language }) {
           <div className="mt-5 flex items-center gap-3">
             {siteConfig.socialLinks.map((social) => {
               const Icon = socialIcon[social.name];
+              const isExternal = /^https?:\/\//.test(social.href);
               return (
                 <a
                   key={social.name}
                   href={social.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  aria-label={social.name}
+                  target={isExternal ? "_blank" : undefined}
+                  rel={isExternal ? "noreferrer" : undefined}
+                  aria-label={social.name === "Contact" ? copy.contact : social.name}
                   title={social.isPlaceholder ? `${social.name} (placeholder link)` : social.name}
                   className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 text-white transition-colors hover:border-gold hover:text-gold"
                 >
