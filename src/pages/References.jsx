@@ -1,7 +1,7 @@
 import { Building2, ConciergeBell, ShieldCheck, UsersRound, ArrowRight } from "lucide-react";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
-import ServicesCTA from "../components/services/ServicesCTA";
+import ContactCTA from "../components/common/ContactCTA";
 import "./References.css";
 
 const content = {
@@ -73,7 +73,7 @@ function References({ language, setLanguage }) {
           </div>
         </section>
 
-        <ServicesCTA language={language} />
+        <ContactCTA language={language} />
       </main>
       <Footer language={language} />
     </>

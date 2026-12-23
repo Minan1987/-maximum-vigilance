@@ -26,14 +26,14 @@ const navigation = {
 const serviceSubmenu = {
   de: [
     ["Sicherheitsdienst & Bewachung", "/services#service-security"],
-    ["Objektschutz", "/services#service-property-protection"],
+    ["Objektschutz", "/services/objektschutz"],
     ["Veranstaltungssicherheit", "/services#service-event-security"],
     ["Empfangs- & Sicherheitsdienste", "/services#service-reception"],
     ["VIP- & Personenschutz", "/services#service-vip-protection"],
   ],
   en: [
     ["Security Services & Guarding", "/services#service-security"],
-    ["Property Protection", "/services#service-property-protection"],
+    ["Property Protection", "/services/objektschutz"],
     ["Event Security", "/services#service-event-security"],
     ["Reception & Security Services", "/services#service-reception"],
     ["VIP & Personal Protection", "/services#service-vip-protection"],

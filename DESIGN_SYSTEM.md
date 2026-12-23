@@ -51,7 +51,7 @@ Legacy Tailwind names (`gold`, `gold-light`, `gold-dark`, `dark`, `card`) remain
 
 ## Shared components
 
-- `Button`: `variant="primary|outline|text|bare"`, `href` or `as="button"`, optional `loading` and `disabled`.
+- `Button`: `variant="primary|outline|outline-light|text|bare"`, `href` or `as="button"`, optional `loading` and `disabled`. Use `outline` on dark surfaces and `outline-light` on cream/white surfaces; the light variant uses dark text and a visible gold border for contrast.
 - `Card`: `variant="dark|light|outline"`; accepts an `as` element and children.
 - `SectionTitle`: `eyebrow`, `title`, optional `description`, `align="center|left"`, `tone="dark|light"`, and heading tag via `as`.
 - `FormInput`: labeled `input`, `select`, or `textarea` via `as`; accepts `hint`, `error`, and native form props.

@@ -1,0 +1,9 @@
+.service-detail-hero-image {
+  object-position: center center !important;
+}
+
+@media (max-width: 639px) {
+  .service-detail-hero-image {
+    object-position: 28% center !important;
+  }
+}

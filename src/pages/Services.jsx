@@ -12,7 +12,7 @@ import {
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/Footer";
 import Button from "../components/common/Button";
-import ServicesCTA from "../components/services/ServicesCTA";
+import ContactCTA from "../components/common/ContactCTA";
 
 const services = [
   {
@@ -144,14 +144,21 @@ function ServiceOverviewCard({ service, language, learnMore }) {
   const Icon = service.Icon;
 
   return (
-    <article className="flex min-h-[300px] flex-col rounded-xl border border-[#C5A15B]/50 bg-[#080808] shadow-[0_12px_30px_rgba(0,0,0,0.12)] sm:min-h-[320px]">
+    <article className="group relative isolate flex min-h-[300px] flex-col overflow-hidden rounded-xl border border-[#C5A15B]/60 bg-[#080808] shadow-[0_12px_30px_rgba(0,0,0,0.18)] transition duration-300 hover:-translate-y-1 hover:border-[#E7D7B5] hover:shadow-[0_18px_38px_rgba(0,0,0,0.3)] sm:min-h-[320px]">
+      <img
+        src={service.image}
+        alt={service.description[language]}
+        loading="lazy"
+        className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-[#080808]/95 via-[#080808]/65 to-[#080808]/20 transition-colors duration-300 group-hover:from-[#080808]/90 group-hover:via-[#080808]/55" />
       <div className="flex flex-1 flex-col p-6 sm:p-7">
-        <Icon size={28} strokeWidth={1.7} aria-hidden="true" className="text-[#C5A15B]" />
+        <Icon size={28} strokeWidth={1.7} aria-hidden="true" className="text-[#E7D7B5]" />
         <h3 className="mt-4 text-xl font-semibold leading-snug text-white">{service.title[language]}</h3>
-        <p className="mt-3 flex-1 text-base leading-relaxed text-white/70">{service.description[language]}</p>
-      <Button href={`#${service.id}`} variant="text" className="mt-5 min-h-11">
+        <p className="mt-3 flex-1 text-base leading-relaxed text-white/85">{service.description[language]}</p>
+        <Button href={service.id === "service-property-protection" ? "/services/objektschutz" : `#${service.id}`} variant="text" className="mt-5 min-h-11">
           {learnMore}<ArrowRight size={17} aria-hidden="true" />
-      </Button>
+        </Button>
       </div>
     </article>
   );
@@ -238,7 +245,7 @@ function Services({ language, setLanguage }) {
           </div>
         </section>
 
-        <ServicesCTA language={language} />
+        <ContactCTA language={language} />
       </main>
       <Footer language={language} />
     </>

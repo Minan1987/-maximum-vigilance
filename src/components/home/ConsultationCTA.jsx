@@ -31,7 +31,7 @@ function ConsultationCTA({ language }) {
           {copy.message}
         </p>
         <Button
-          href="#contact"
+          href="/contact"
           className="relative z-10 m-5 mt-0 self-center md:mx-8 md:my-0 md:shrink-0"
         >
           {copy.cta}
