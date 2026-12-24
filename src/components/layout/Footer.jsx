@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { AtSign, Camera, Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "../../data/siteConfig";
 
@@ -39,25 +40,74 @@ const navLinks = {
 
 const serviceLinks = {
   de: [
-    "Sicherheitsdienst & Bewachung",
-    "Objektschutz",
-    "Veranstaltungssicherheit",
-    "Empfangs- & Sicherheitsdienste",
-    "VIP- & Personenschutz",
+    ["Sicherheitsdienst & Bewachung", "/services/sicherheitsdienst-bewachung"],
+    ["Objektschutz", "/services/objektschutz"],
+    ["Veranstaltungssicherheit", "/services/veranstaltungssicherheit"],
+    ["Empfangs- & Sicherheitsdienste", "/services/empfangs-sicherheitsdienste"],
+    ["VIP- & Personenschutz", "/services/vip-personenschutz"],
   ],
   en: [
-    "Security Services & Guarding",
-    "Property Protection",
-    "Event Security",
-    "Reception & Security Services",
-    "VIP & Personal Protection",
+    ["Security Services & Guarding", "/services/sicherheitsdienst-bewachung"],
+    ["Property Protection", "/services/objektschutz"],
+    ["Event Security", "/services/veranstaltungssicherheit"],
+    ["Reception & Security Services", "/services/empfangs-sicherheitsdienste"],
+    ["VIP & Personal Protection", "/services/vip-personenschutz"],
   ],
 };
 
+const legalCopy = {
+  de: {
+    privacy: {
+      title: "Datenschutzhinweise",
+      sections: [
+        ["Kontaktanfragen", "Wenn Sie unser Kontaktformular nutzen, verarbeiten wir die dort eingegebenen Angaben – insbesondere Name, E-Mail-Adresse, Betreff und Nachricht sowie freiwillig Ihre Telefonnummer – ausschließlich zur Bearbeitung Ihrer Anfrage."],
+        ["Rechtsgrundlage und Speicherdauer", "Die Verarbeitung erfolgt auf Grundlage Ihrer Einwilligung. Wir bewahren die Angaben nur so lange auf, wie dies zur Bearbeitung erforderlich ist oder gesetzliche Pflichten es verlangen."],
+        ["Ihre Rechte und Kontakt", "Sie können Ihre Einwilligung für die Zukunft widerrufen und Auskunft, Berichtigung oder Löschung Ihrer Daten anfragen. Schreiben Sie dazu an info@maximum-vigilance.de."],
+      ],
+    },
+    notice: {
+      title: "Impressum",
+      sections: [
+        ["Anbieter", "MV SECURITY – Sicherheitsdienste UG (haftungsbeschränkt)"],
+        ["Kontakt", "E-Mail: info@maximum-vigilance.de"],
+        ["Weitere Anbieterangaben", "Die vollständige ladungsfähige Anschrift sowie Angaben zur Vertretung und zum Register sind derzeit nicht verlässlich im Projekt hinterlegt. Sie müssen vom Unternehmen bestätigt und ergänzt werden."],
+      ],
+    },
+  },
+  en: {
+    privacy: {
+      title: "Privacy policy",
+      sections: [
+        ["Contact enquiries", "When you use our contact form, we process the information you enter—especially your name, email address, subject and message, and your phone number if supplied—only to handle your enquiry."],
+        ["Basis and retention", "Processing is based on your consent. We retain the information only for as long as needed to handle the enquiry or to meet legal obligations."],
+        ["Your rights and contact", "You may withdraw your consent for future processing and request access, correction or deletion of your data. Contact info@maximum-vigilance.de."],
+      ],
+    },
+    notice: {
+      title: "Legal notice",
+      sections: [
+        ["Website provider", "MV SECURITY – Sicherheitsdienste UG (haftungsbeschränkt)"],
+        ["Contact", "Email: info@maximum-vigilance.de"],
+        ["Further provider details", "The complete service address and verified information about legal representatives and company registration are not currently available in the project. The company must confirm and provide these details."],
+      ],
+    },
+  },
+};
+
 function Footer({ language }) {
+  const [activeLegal, setActiveLegal] = useState(null);
+  const legalDialogRef = useRef(null);
   const copy = footerCopy[language] ?? footerCopy.de;
+  const legal = legalCopy[language] ?? legalCopy.de;
   const address = siteConfig.contact.address[language] ?? siteConfig.contact.address.de;
   const socialIcon = { Contact: AtSign, Instagram: Camera };
+
+  useEffect(() => {
+    const dialog = legalDialogRef.current;
+    if (!dialog) return;
+    if (activeLegal && !dialog.open) dialog.showModal();
+    if (!activeLegal && dialog.open) dialog.close();
+  }, [activeLegal]);
 
   return (
     <footer id="contact" className="border-t border-white/10 bg-[radial-gradient(ellipse_at_55%_0%,rgba(214,174,85,0.06),transparent_55%),#080909] px-5 pb-6 pt-10 sm:px-8 sm:pt-12 lg:px-12">
@@ -87,9 +137,9 @@ function Footer({ language }) {
         <div>
           <h2 className="mb-3 text-base font-semibold text-white">{copy.services}</h2>
           <ul className="space-y-2">
-            {serviceLinks[language].map((label) => (
-              <li key={label}>
-                <a href="/services" className="text-base leading-relaxed text-white/70 transition-colors hover:text-gold-light">{label}</a>
+            {serviceLinks[language].map(([label, href]) => (
+              <li key={href}>
+                <a href={href} className="text-base leading-relaxed text-white/70 transition-colors hover:text-gold-light">{label}</a>
               </li>
             ))}
           </ul>
@@ -142,11 +192,33 @@ function Footer({ language }) {
       <div className="mx-auto flex max-w-[1440px] flex-col gap-3 border-t border-white/10 pt-5 text-base text-white/65 sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} MV SECURITY. {copy.rights}</p>
         <div className="flex items-center gap-4">
-          <a href="#datenschutz" className="transition-colors hover:text-gold-light">{copy.legal[0]}</a>
+          <button type="button" onClick={() => setActiveLegal("privacy")} aria-haspopup="dialog" className="transition-colors hover:text-gold-light">{copy.legal[0]}</button>
           <span aria-hidden="true" className="text-white/30">|</span>
-          <a href="#impressum" className="transition-colors hover:text-gold-light">{copy.legal[1]}</a>
+          <button type="button" onClick={() => setActiveLegal("notice")} aria-haspopup="dialog" className="transition-colors hover:text-gold-light">{copy.legal[1]}</button>
         </div>
       </div>
+
+      <dialog
+        ref={legalDialogRef}
+        aria-labelledby="footer-legal-title"
+        onCancel={() => setActiveLegal(null)}
+        onClick={(event) => { if (event.target === legalDialogRef.current) setActiveLegal(null); }}
+        className="fixed inset-0 m-auto max-h-[85vh] w-[min(92vw,640px)] overflow-y-auto rounded-2xl border border-[#c5a15b]/50 bg-[#f7f3e9] p-0 text-[#171717] shadow-2xl backdrop:bg-black/75"
+      >
+        {activeLegal && (
+          <div className="p-6 sm:p-8">
+            <div className="mb-5 flex items-start justify-between gap-5 border-b border-[#c5a15b]/35 pb-4">
+              <h2 id="footer-legal-title" className="text-2xl font-semibold text-[#171717]">{legal[activeLegal].title}</h2>
+              <button type="button" onClick={() => setActiveLegal(null)} aria-label={language === "en" ? "Close dialog" : "Dialog schließen"} className="rounded-full border border-[#171717]/20 px-3 py-1 text-xl leading-none transition-colors hover:border-[#c5a15b] hover:text-[#9b742d]">×</button>
+            </div>
+            <div className="space-y-5 text-base leading-relaxed text-[#38352f]">
+              {legal[activeLegal].sections.map(([heading, detail]) => (
+                <p key={heading}><strong className="text-[#171717]">{heading}</strong><br />{detail}</p>
+              ))}
+            </div>
+          </div>
+        )}
+      </dialog>
     </footer>
   );
 }
